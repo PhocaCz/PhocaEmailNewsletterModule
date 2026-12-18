@@ -56,7 +56,12 @@ echo '<div class="pc-email-newsletter-mod '.$moduleclass_sfx .'">';
 		$d['mailing_list']		= $lists;
 		$d['link_subscribe']	= $linkSubscribe;
 		$d['extension-type']	= 'mod';
-		echo $layout->render($d);
+		$form = $layout->render($d);
+		if ($params->get('signup_mode', 'activation') === 'notify') {
+			// Only the module id is sent, the recipient address stays on the server
+			$form = str_replace('</form>', '<input type="hidden" name="pcmodid" value="'.(int)$module->id.'" /></form>', $form);
+		}
+		echo $form;
 
 	}
 

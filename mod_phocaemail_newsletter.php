@@ -62,8 +62,7 @@ $linkSubscribe = RouteHelper::getNewsletterRoute(0, 'subscribe');
 //echo JRoute::_($link);
 //$output = '<a href="'.JRoute::_($link).'">Unsubscribe</a>';
 $lists = array();
-if ($display_mailing_list == 1) {
-	if ($display_mailing_list == 1) {
+if ($display_mailing_list == 1 && !$params->get('hide_mailing_list', 0)) {
 	//$lists = PhocaEmailListsHelper::options();
 	$order 	= 'ordering ASC';
 	$db 	= Factory::getDBO();
@@ -73,7 +72,6 @@ if ($display_mailing_list == 1) {
 			.' ORDER BY '. $order;
 	$db->setQuery($query);
 	$lists = $db->loadObjectList();
-}
 }
 
 

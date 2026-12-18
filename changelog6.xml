@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<changelogs>
+	<changelog>
+		<element>mod_phocaemail_newsletter</element>
+		<type>module</type>
+		<version>6.1.3</version>
+		<note>
+			<item><![CDATA[Maintenance release.]]></item>
+		</note>
+	</changelog>
+</changelogs>

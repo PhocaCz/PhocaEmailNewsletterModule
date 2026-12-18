@@ -2,13 +2,14 @@
 <extension type="module" client="site" method="upgrade" version="6.0">
 	<name>mod_phocaemail_newsletter</name>
 	<author>Jan Pavelka (www.phoca.cz)</author>
-	<creationDate>19/10/2026</creationDate>
+	<creationDate>18/12/2026</creationDate>
 	<authorEmail></authorEmail>
 	<authorUrl>https://www.phoca.cz</authorUrl>
 	<copyright>Jan Pavelka</copyright>
 	<license>GNU/GPL</license>
-	<version>6.1.1</version>
+	<version>6.1.3</version>
 	<description>MOD_PHOCAEMAIL_NEWSLETTER_DESCRIPTION</description>
+	<namespace path="src">Joomla\Module\Phocaemailnewsletter</namespace>
 	<projectName>PhocaEmailNewsletterModule</projectName>
 
 	<files>
@@ -41,10 +42,23 @@
 
 		<field name="link_text" type="text" default="" label="MOD_PHOCAEMAIL_NEWSLETTER_CUSTOM_LINK_TEXT_LABEL" description="MOD_PHOCAEMAIL_NEWSLETTER_CUSTOM_LINK_TEXT_DESC"/>
 
+			<field name="hide_mailing_list" type="radio" layout="joomla.form.field.radio.switcher" default="0" filter="integer" label="MOD_PHOCAEMAIL_NEWSLETTER_HIDE_LIST_LABEL" description="MOD_PHOCAEMAIL_NEWSLETTER_HIDE_LIST_DESC">
+			<option value="0">JNO</option>
+			<option value="1">JYES</option>
+		</field>
+
+		<field name="signup_mode" type="list" default="activation" label="MOD_PHOCAEMAIL_NEWSLETTER_SIGNUP_MODE_LABEL" description="MOD_PHOCAEMAIL_NEWSLETTER_SIGNUP_MODE_DESC" showon="display_form_link:1">
+			<option value="activation">MOD_PHOCAEMAIL_NEWSLETTER_SIGNUP_ACTIVATION</option>
+			<option value="notify">MOD_PHOCAEMAIL_NEWSLETTER_SIGNUP_NOTIFY</option>
+		</field>
+
+		<field name="notify_email" type="email" validate="email" default="" label="MOD_PHOCAEMAIL_NEWSLETTER_NOTIFY_EMAIL_LABEL" showon="display_form_link:1[AND]signup_mode:notify"/>
+
 			</fieldset>
 
 
 			<fieldset name="advanced">
+
 
 <field name="moduleclass_sfx" type="text" label="COM_MODULES_FIELD_MODULECLASS_SFX_LABEL" description="COM_MODULES_FIELD_MODULECLASS_SFX_DESC"/>
 
@@ -56,6 +70,7 @@
 			</fieldset>
 		</fields>
 	</config>
+	<changelogurl>https://raw.githubusercontent.com/PhocaCz/PhocaEmailNewsletterModule/master/changelog6.xml</changelogurl>
 
 	<updateservers>
 		<server type="extension" name="MOD_PHOCAEMAIL_NEWSLETTER" priority="1"><![CDATA[https://raw.githubusercontent.com/PhocaCz/PhocaEmailNewsletterModule/master/manifest.xml]]></server>

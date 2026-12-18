@@ -14,5 +14,7 @@
 	"projectDemo" : {
 		"Phoca": "https://www.phoca.cz"
 	},
-	"projectColor": "#3366CC"
+	"projectColor": "#3366CC",
+	"projectBranch": "master",
+	"nameSpace": "Joomla\\Module\\Phocaemailnewsletter"
 }
